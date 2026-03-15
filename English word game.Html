@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>English Word Game</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:linear-gradient(to right,#fbc2eb,#a6c1ee);
+}
+
+h1{
+color:#333;
+}
+
+button{
+padding:10px 15px;
+margin:5px;
+border:none;
+border-radius:5px;
+background:pink;
+font-weight:bold;
+cursor:pointer;
+}
+
+input{
+padding:10px;
+font-size:16px;
+}
+
+#message{
+font-size:18px;
+margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>📚 English Word Chain Game</h1>
+
+<p>Select Difficulty Level</p>
+
+<button onclick="setLevel('easy')">Easy</button>
+<button onclick="setLevel('medium')">Medium</button>
+<button onclick="setLevel('hard')">Hard</button>
+
+<h2 id="level">Level: Easy</h2>
+
+<h3 id="lastWord">Start with any word</h3>
+
+<input type="text" id="word" placeholder="Enter word">
+<button onclick="checkWord()">Submit</button>
+
+<p id="message"></p>
+
+<script>
+
+let lastWord = "";
+let level = "easy";
+
+function setLevel(lvl){
+level = lvl;
+document.getElementById("level").innerText="Level: " + lvl;
+}
+
+function checkWord(){
+
+let word = document.getElementById("word").value.toLowerCase();
+
+if(word===""){
+document.getElementById("message").innerText="Enter a word!";
+return;
+}
+
+if(lastWord===""){
+lastWord = word;
+document.getElementById("lastWord").innerText="Last Word: " + word;
+document.getElementById("message").innerText="Next word starts with " + word.slice(-1).toUpperCase();
+}
+
+else{
+
+let lastLetter = lastWord.slice(-1);
+
+if(level==="easy"){
+lastWord = word;
+document.getElementById("lastWord").innerText="Last Word: " + word;
+document.getElementById("message").innerText="Good!";
+}
+
+else if(level==="medium"){
+
+if(word.startsWith(lastLetter)){
+lastWord = word;
+document.getElementById("lastWord").innerText="Last Word: " + word;
+document.getElementById("message").innerText="Correct!";
+}
+else{
+document.getElementById("message").innerText="❌ Must start with " + lastLetter;
+}
+
+}
+
+else if(level==="hard"){
+
+if(word.startsWith(lastLetter) && word.length>=5){
+lastWord = word;
+document.getElementById("lastWord").innerText="Last Word: " + word;
+document.getElementById("message").innerText="Correct!";
+}
+else{
+document.getElementById("message").innerText="❌ Must start with " + lastLetter + " and be 5+ letters";
+}
+
+}
+
+}
+
+document.getElementById("word").value="";
+
+}
+
+</script>
+
+</body>
+</html>
